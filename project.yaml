@@ -1,0 +1,5 @@
+modules:
+  - jib-plugin
+
+plugins:
+  - jib-plugin

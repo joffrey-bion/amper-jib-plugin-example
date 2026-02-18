@@ -1,0 +1,18 @@
+product: jvm/app
+
+plugins:
+  jib-plugin:
+    enabled: true
+    container:
+      mainClass: MainKt
+    baseImage:
+      fullName: gcr.io/distroless/java25
+    targetImage:
+      # Published to https://hub.docker.com/r/hildan/jib-plugin-example
+      name: hildan/jib-plugin-example
+      tags:
+        - latest
+        - 0.1.0
+      # Somehow this required explicitly logging in to registry-1.docker.io:
+      # $> docker login registry-1.docker.io
+      credHelper: docker-credential-desktop
